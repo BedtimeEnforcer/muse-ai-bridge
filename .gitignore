@@ -1,0 +1,16 @@
+# credentials & login state — never commit
+*.env
+.env*
+*credentials*
+*secret*
+*.pem
+*.key
+auth.json
+codex/
+.muse-gpt/
+__pycache__/
+*.pyc
+.DS_Store
+space/native.json
+space/data.json
+space/index.html
