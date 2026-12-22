@@ -40,3 +40,40 @@
 
 MIT。GPT 通道使用的是 OpenAI 官方 Muse 与你自己的订阅，请遵守 OpenAI 的使用条款；
 DeepSeek / Gemini 请遵守各自的 API 条款与免费层级限制。
+
+## 架构一览
+
+```
+你 ──▶ Muse（土豆）──┬─▶ GPT：官方 Muse + 你自己的 ChatGPT 订阅登录
+                      ├─▶ DeepSeek：API Key（安全入口录入，按量扣余额）
+                      └─▶ Gemini：API Key（安全入口录入，免费层级）
+                              │
+                              ▼
+                    「问 AI」空间：提问/生图、额度与余额、调用记录
+```
+
+## 常见问题
+
+**Q：GPT 那条为什么不用 API Key？**
+A：ChatGPT Plus 订阅不含 API 额度。用官方 Muse 以订阅身份登录，
+消耗的是订阅额度池（与 Codex 共用），不用另外充值。
+
+**Q：我的 key / 登录态会不会被 Muse 看到？**
+A：key 通过 Muse 安全入口录入，脚本只拿到动态凭据代理，代码里没有明文；
+GPT 登录态存在你自己机器的私有目录，任何人拿到它等于拿到你的账号，不要分享。
+
+**Q：问题会发到哪里？**
+A：发给对应厂商（OpenAI / DeepSeek / Google）。敏感材料不要发，
+密码、密钥、令牌永远不要进问题。
+
+**Q：额度用完了怎么办？**
+A：GPT 看空间里的 5 小时 / 7 天窗口重置时间；DeepSeek 看余额；
+Gemini 免费层级有速率限制，429 就等一等或换一家问。
+
+## English summary
+
+muse-ai-bridge connects your Muse agent to three external AI brains —
+GPT (via the official Muse signed in with your own ChatGPT subscription),
+DeepSeek, and Gemini (API keys entered through Muse's secure entry) — plus a
+「问 AI」 space app for asking questions, generating images, and tracking
+quota, balance, and every call. No API keys or credentials are included.
